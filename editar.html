@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JN Madeiras - Área Administrativa</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <!-- Firebase SDK -->
@@ -1949,6 +1950,27 @@
                     notificationBadge.style.display = 'none';
                 }
             });
+        }
+
+        // Tratamento global de erros de listeners assíncronos
+        window.addEventListener('unhandledrejection', (event) => {
+            if (event.reason && event.reason.message && 
+                event.reason.message.includes('A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received')) {
+                event.preventDefault();
+                console.warn('Erro de listener assíncrono suprimido (provavelmente de extensão do Chrome)');
+                return;
+            }
+        });
+
+        // Tratamento de erros de listeners de mensagens
+        if (typeof chrome !== 'undefined' && chrome.runtime) {
+            try {
+                chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+                    return false;
+                });
+            } catch (e) {
+                // Ignorar erros de extensão
+            }
         }
 
         // Inicialização

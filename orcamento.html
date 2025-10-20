@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solicitar Orçamento - JN Madeiras</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
@@ -524,6 +525,27 @@ Forçar nos Tamanhos 4,0m / 4,5m / 5,0m / 6,0m"></textarea>
                 console.error('Erro inesperado:', err);
                 showStatus(`Erro inesperado: ${err.message}. Tente novamente.`, true);
                 showLoading(false);
+            }
+        }
+
+        // Tratamento global de erros de listeners assíncronos
+        window.addEventListener('unhandledrejection', (event) => {
+            if (event.reason && event.reason.message && 
+                event.reason.message.includes('A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received')) {
+                event.preventDefault();
+                console.warn('Erro de listener assíncrono suprimido (provavelmente de extensão do Chrome)');
+                return;
+            }
+        });
+
+        // Tratamento de erros de listeners de mensagens
+        if (typeof chrome !== 'undefined' && chrome.runtime) {
+            try {
+                chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+                    return false;
+                });
+            } catch (e) {
+                // Ignorar erros de extensão
             }
         }
 

@@ -1,0 +1,5 @@
+[33mcommit 774f0795825a0cb3f07b5ac900ec4d449e7b78ed[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m
+Author: Seu Nome <seu.email@exemplo.com>
+Date:   Fri May 2 10:20:48 2025 -0300
+
+    Adicionar botão para gerar PDF no modal de orçamentos
